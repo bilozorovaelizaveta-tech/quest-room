@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>вебкімната: серверна №404</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="room-container">
+        <h1>кімната: заблокована серверна</h1>
+
+        <div class="story">
+            <p>ти прийшов до тями у темній серверній кімнаті. головний шлюз заблоковано системою безпеки, а рівень кисню повільно падає. щоб відчинити двері та вийти, потрібно ввести 4-значний код аварійного скидання.</p>
+            <p>оглянувши кімнату, ти знаходиш на стіні стару записку від адміністратора:</p>
+            <blockquote>
+                «я завжди забуваю пароль, тому залишив підказку. перші дві цифри — це <strong>кількість системних блоків</strong> на столі. третя цифра — <strong>номер місяця</strong>, коли випав перший сніг цієї зими (дивись календар). остання цифра — <strong>кількість червоних дротів</strong>, що стирчать із головного щитка».
+            </blockquote>
+        </div>
+
+        <div class="clues">
+            <button class="clue-btn" onclick="showClue('на столі стоять 4 системні блоки, один з яких розібраний. всі 4 на місці.')">оглянути стіл</button>
+            <button class="clue-btn" onclick="showClue('на стіні висить календар. на сторінці «грудень» (12-й місяць) червоним маркером обведено: «перший сніг!».')">подивитися на календар</button>
+            <button class="clue-btn" onclick="showClue('з відкритого щитка стирчать 3 синіх, 2 жовтих і лише 1 червоний дріт.')">перевірити щиток</button>
+        </div>
+
+        <div id="object-info" class="info-box">натисни на предмети вище, щоб оглянути кімнату...</div>
+
+        <div class="lock-panel">
+            <input type="text" id="code-input" placeholder="введи 4 цифри..." maxlength="4">
+            <button id="submit-btn" onclick="checkCode()">відчинити двері</button>
+        </div>
+
+        <div id="result-message"></div>
+
+        <div id="extra-hint" class="hidden">
+            💡 <strong>підказка системи:</strong> кількість блоків — 4, грудень — це 12-й місяць, червоний дріт — 1. збери ці числа разом у порядку підказки: <strong>4121</strong>.
+        </div>
+
+        <footer>
+            автор кімнати: Білозьорова Єлизавета, Захарова Катерина
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
